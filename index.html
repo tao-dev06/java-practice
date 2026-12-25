@@ -344,6 +344,51 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
  .deskGrid .codebar:has([data-do="preview"]) .file{font-size:13px;gap:3px}
  .deskGrid .codebar:has([data-do="preview"]) button{font-size:13px;padding:6px 7px;min-width:auto}
 }
+
+/* Keep the hit area stationary on every screen. */
+nav button[data-do="nav:bank"]{width:73px;min-width:73px;padding:0;isolation:isolate;touch-action:manipulation}
+.bankText{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bankArt{display:block;overflow:visible;width:72px;height:36px;pointer-events:none;flex:none}
+.bankStar{fill:#d29327;stroke:#b77b23;stroke-width:1.6;transform-box:fill-box;transform-origin:center}
+.bankShake{transform-origin:142px 76px}
+.bankGlint{transform:translateX(-100px)}
+nav button[data-do="nav:bank"].on:after{background:linear-gradient(90deg,transparent,#bf9139 27%,#f8ce72 50%,#bf9139 73%,transparent)}
+@media(max-width:900px){
+ nav button[data-do="nav:bank"]{width:59px;min-width:59px}
+ .bankArt{width:58px;height:29px}
+}
+@media(max-width:360px){
+ nav button[data-do="nav:bank"]{width:51px;min-width:51px}
+ .bankArt{width:50px;height:25px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .bankGlint{animation:goldCross 3.6s ease-in-out infinite}
+ .bankStar{animation:starGlitter 1.8s ease-in-out infinite}
+ .leftStar{animation-delay:-.94s}
+ .bankShake{animation:glyphQuiver 3.6s linear infinite}
+ nav button:is(:hover,:focus-visible) .bankArt{filter:drop-shadow(0 0 3px #f5b945a1)}
+ nav button:is(:hover,:focus-visible) .bankShake{animation-duration:1.35s}
+ nav button:is(:hover,:focus-visible) .bankGlint{animation-duration:1.8s}
+}
+@keyframes goldCross{
+ 0%,5%{transform:translateX(-110px)}
+ 39%,100%{transform:translateX(372px)}
+}
+@keyframes starGlitter{
+ 0%,100%{opacity:.48;transform:scale(.66)}
+ 40%{opacity:1;transform:scale(1.25);fill:#ffbc35;filter:drop-shadow(0 0 5px #ffcc69)}
+ 70%{opacity:.78;transform:scale(.87)}
+}
+@keyframes glyphQuiver{
+ 0%,16%,27%,100%{transform:translate(0,0)}
+ 17%,21%,25%{transform:translate(-5px,1px) rotate(-1.1deg)}
+ 19%,23%{transform:translate(5px,-1.5px) rotate(1deg)}
+ 26%{transform:translate(2px,0)}
+}
+@media(forced-colors:active){
+ .bankArt{display:none}
+ .bankText{position:static;width:auto;height:auto;clip-path:none}
+}
 </style>
 </head>
 <body>
@@ -516,6 +561,52 @@ function finish(r,reason){
  state.saved.unshift(r);state.saved=state.saved.slice(0,80);state.live=null;save();
 }
 
+// Hand-lettered navigation label. Only the artwork moves, never the button.
+const bankMark=`<span class="bankText">题库</span>
+<svg class="bankArt" aria-hidden="true" focusable="false" viewBox="0 0 284 142" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="bankInk" x2="0" y2="1">
+   <stop stop-color="#29324f"/><stop offset=".5" stop-color="#374769"/><stop offset="1" stop-color="#1b243f"/>
+  </linearGradient>
+  <linearGradient id="bankGold" x2=".18" y2="1">
+   <stop stop-color="#fff9dc"/><stop offset=".36" stop-color="#ffdd88"/><stop offset=".6" stop-color="#cc8526"/><stop offset="1" stop-color="#93642a"/>
+  </linearGradient>
+  <linearGradient id="bankGleam">
+   <stop stop-color="#ffdf78" stop-opacity="0"/><stop offset=".32" stop-color="#ffc758" stop-opacity=".94"/><stop offset=".5" stop-color="#fff7ce"/><stop offset=".68" stop-color="#ffc758" stop-opacity=".94"/><stop offset="1" stop-color="#ffdc92" stop-opacity="0"/>
+  </linearGradient>
+  <g id="bankLetters" fill-rule="evenodd">
+   <g transform="translate(27 21)">
+    <path d="M4 1 17 5H37L43 0 53 7 50 12V46L39 49V45H18V48L7 50V12ZM18 13V21H39V13ZM18 29V37H39V29Z"/>
+    <path d="M-2 52 8 53H41L47 48 56 56 52 62H-1ZM24 59H35V68H41L46 64 54 71 51 76H35V90L24 85Z"/>
+    <path d="M9 65 21 67C19 86 12 97-4 105 4 93 9 76 9 65ZM15 74C32 89 54 92 87 90L77 102C45 102 26 96 12 82Z"/>
+    <path d="M54 6H95L102-1 113 9 108 15H91L81 26H69L76 15H57Z"/>
+    <path d="M56 20 68 24H94L100 19 109 26 106 31V70L95 74V33H68V72L57 76V32Z"/>
+    <path d="M76 39 89 37 87 56C86 76 71 87 45 88 67 79 76 68 76 54ZM87 64Q101 68 113 79L107 91Q99 82 81 71Z"/>
+   </g>
+   <g transform="translate(149 21)">
+    <path d="M40-3 59 0 67 9 57 17 46 9Z"/>
+    <path d="M7 9 23 15H87L96 7 108 18 102 24H24V39C24 68 17 88-4 102 7 81 11 66 11 38V22Z"/>
+    <path d="M28 32H84L92 25 103 35 98 41H31Z"/>
+    <path d="M50 24H65L44 54H82L91 47 102 57 96 64H39L32 68 25 56Q34 54 50 24Z"/>
+    <path d="M59 45 73 42 72 92 64 106 59 96Z"/>
+    <path d="M20 75H89L97 68 109 78 104 85H25Z"/>
+   </g>
+  </g>
+  <mask id="bankClip" maskUnits="userSpaceOnUse" x="0" y="0" width="284" height="142" style="mask-type:alpha"><rect class="bankGlint" width="94" height="142" fill="url(#bankGleam)"/></mask>
+  <path id="bankSpark" d="M0-21Q2-4 16 0 3 2 0 21-3 3-16 0-3-3 0-21Z"/>
+ </defs>
+ <g class="bankShake">
+  <path fill="url(#bankGold)" d="M52 124Q86 129 131 128L143 134 154 128Q204 128 235 121 211 132 155 133L143 140 131 133Q80 134 52 124Z"/>
+  <path fill="#b58533" d="M137 14 143 3 149 14 143 25Z"/>
+  <use href="#bankLetters" fill="#b79b61" stroke="#b79b61" stroke-width="4.6" stroke-linejoin="round" transform="translate(0 3)"/>
+  <use href="#bankLetters" fill="url(#bankInk)" stroke="#fff6dc" stroke-width="2.8" stroke-linejoin="round" paint-order="stroke fill"/>
+  <g mask="url(#bankClip)"><use href="#bankLetters" fill="#facc66" stroke="#ad7422" stroke-width="1.4" stroke-linejoin="round"/></g>
+ </g>
+ <g transform="translate(15 67)"><use href="#bankSpark" class="bankStar leftStar"/></g>
+ <g transform="translate(266 31) scale(1.05)"><use href="#bankSpark" class="bankStar"/></g>
+ <g transform="translate(255 110) scale(.6)"><use href="#bankSpark" class="bankStar leftStar"/></g>
+</svg>`;
+
 const el=id=>document.getElementById(id);
 const app=el('app'),dialog=el('dialog');
 let view='home', round=null, rawCode=false, listGroup='', listFilter='', term='',toastToken;
@@ -556,7 +647,7 @@ function header(){
  const count=wrongs().length;
  const active=state.live?.mode==='exam'&&!state.live.end;
  el('top').innerHTML=`<div class="navWrap ${view==='test'?'wide':''}"><div class="brand"><span class="logo">${icon('logo')}</span>Java 自习室</div>
- ${active?'<span class="sub">限时模考 · 交卷后可查看解析</span>':`<nav aria-label="主要导航">${[['home','组卷练习'],['bank','题库'],['wrong','错题本'],['history','练习记录']].map(([k,v])=>btn('nav:'+k,v+(k==='wrong'&&count?`<span class="badge">${count}</span>`:''),view===k?'on':'')).join('')}</nav>`}
+ ${active?'<span class="sub">限时模考 · 交卷后可查看解析</span>':`<nav aria-label="主要导航">${[['home','组卷练习'],['bank','题库'],['wrong','错题本'],['history','练习记录']].map(([k,v])=>btn('nav:'+k,(k==='bank'?bankMark:v)+(k==='wrong'&&count?`<span class="badge">${count}</span>`:''),view===k?'on':'')).join('')}</nav>`}
  <div class="store ${storageOK?'':'alert'}">${icon('db')}<span id="persist" title="${storageOK?'记录保存在当前浏览器和文件路径下':'进度仅在本次打开期间保留'}">${storageOK?'本地保存':'仅本次有效'}</span></div></div>`;
 }
 function base(v){
