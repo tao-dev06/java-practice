@@ -176,15 +176,22 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
 .slot i{font:600 12px/1 var(--mono);min-width:22px;align-self:stretch;display:grid;place-items:center;color:#086954;background:#d1f0e5}
 .slot input{font:inherit;border:0;padding:4px 6px;outline:none;border-radius:0;width:var(--w);max-width:100%;color:#075b4a}
 
-.slot.incorrect{border-color:#d67759}
+.slot input{scroll-margin-block:16px}
+.slot.incorrect{border:0;overflow:visible;background:transparent;flex-wrap:wrap;gap:4px 5px;max-width:calc(100% - 4px)}
+.wrongPart,.correction{display:inline-flex;max-width:100%;min-width:0;align-items:center}
+.wrongPart{border:1px solid #d67759;border-radius:6px;background:#fffaf9;overflow:hidden;color:#b22b1d}
 .slot.incorrect i{color:var(--hot);background:#ffe3d9}
-.solution{color:var(--green);padding:4px 6px;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap;max-width:100%}
-.incorrect .solution{color:var(--hot)}
+.correctArrow{color:#556c68;font:600 16px/1 "Segoe UI",sans-serif;margin-right:5px}
+.solution,.submitted{padding:4px 6px;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap;min-width:0;max-width:100%}
+.solution{color:var(--green)}
+.correction .solution{border:1px solid #479c80;border-radius:6px;background:#ebfaf2;color:#006b48}
 .codeFoot{padding:14px 15px;border-top:1px solid var(--line);gap:10px}
 .answer{margin-bottom:15px;padding:10px 12px;border-radius:10px;background:var(--mint)}
 .answer.bad{background:var(--warm)}
 .answer code,.review code{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}
 .answer .compare{display:grid;grid-template-columns:65px minmax(0,1fr);gap:6px;margin-top:6px;align-items:baseline}
+.answer .teacher,.answer .teacher .small{color:#006b48}
+.answer.bad .teacher{background:#e6f8ef;padding:5px 7px;margin:7px -7px -4px;border-radius:6px}
 .answer .plain{font-size:13px;padding:3px 5px}
 .explain{font-size:15px;line-height:1.72;margin:10px 0 12px;overflow-wrap:anywhere}
 .result-head{padding:22px 26px;margin-bottom:18px;background:#133e3b;color:white}
@@ -214,6 +221,7 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
  .palette{gap:5px}
 }
 @media(max-width:900px){
+ .deskGrid .slot input{scroll-margin-block-start:95px}
  .task,.codepane{max-height:none}
  .testgrid{grid-template-columns:minmax(0,1fr)}
  .task{padding:17px}
@@ -894,6 +902,18 @@ function color(s){
 function entryWidth(a,s){
  return Math.max(Math.min(26,a.length<5?6:a.length<=10?12:a.length<=20?18:25),Math.min(s.length+3,45));
 }
+function blankMarkup(t,a,i,k){
+ const heading=`第 ${i+1} 空，代码第 ${k+1} 行`;
+ const number=`<i>${i+1}</i>`;
+ if(!t.checked){
+   const width=entryWidth(a.a,t.ans[i]);
+   return `<span class="slot">${number}<input aria-label="${heading}" aria-keyshortcuts="ArrowUp ArrowDown" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="220" data-blank="${i}" style="--w:${width+1}ch" value="${esc(t.ans[i])}"></span>`;
+ }
+ const solution=`<span class="solution" title="老师写法">${esc(a.a)}</span>`;
+ if(correct(t,i))return `<span class="slot">${number}${solution}</span>`;
+ const mine=t.ans[i].trim()?esc(t.ans[i]):'未填';
+ return `<span class="slot incorrect" role="group" aria-label="${heading}，你的答案 ${mine}，老师写法 ${esc(a.a)}"><span class="wrongPart" title="你的答案">${number}<span class="submitted">${mine}</span></span><span class="correction"><span class="correctArrow" aria-hidden="true">→</span>${solution}</span></span>`;
+}
 function codeRows(t,entries){
  const v=variant(t), lines=v.raw.split('\n');
  return lines.map((line,k)=>{
@@ -902,9 +922,7 @@ function codeRows(t,entries){
    for(const i of ids){
       const a=entries[i];
       txt+=color(line.slice(pos,a.s));
-      const width=entryWidth(a.a,t.ans[i]);
-      const part=t.checked?`<span class="solution">${esc(a.a)}</span>`:`<input aria-label="第 ${i+1} 空，代码第 ${k+1} 行" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="220" data-blank="${i}" style="--w:${width+1}ch" value="${esc(t.ans[i])}">`;
-      txt+=`<span class="slot ${t.checked&&!correct(t,i)?'incorrect':''}"><i>${i+1}</i>${part}</span>`;
+      txt+=blankMarkup(t,a,i,k);
       pos=a.s+a.a.length;
    }
    txt+=/^\s*(\/\*|\*)/.test(line)?`<span class="comm">${esc(line)}</span>`:color(line.slice(pos));
@@ -922,7 +940,7 @@ function codePanel(t){
    if(round.end||round.items.length===1)tools+=btn('replay','换空重练','flat active');
  }else{
    const canPreview=inBook(round);
-   tools=`<span class="small answerTools">${entries.length} 个空 · Tab 切换</span>`+
+   tools=`<span class="small answerTools">${entries.length} 个空${entries.length>1?' · ↑ ↓ 或 Tab 切换':''}</span>`+
       btn('locate','定位空格',canPreview?'plain flat answerTools':'flat active');
    if(canPreview)tools+=btn('preview','查看完整代码','flat active','aria-controls="codepane" aria-expanded="false"');
  }
@@ -960,7 +978,7 @@ function review(t){
  const fine=correct(t,i),manual=t.override.includes(i),can=record(t.id).serial===round.uid&&!t.ok[i]&&t.ans[i].trim();
  return `<div class="answer ${fine?'ok':'bad'}"><div class="spread"><strong>第 ${i+1} 空 · ${manual?'已改判':fine?'正确':!t.ans[i].trim()?'未填':'待订正'}</strong>${can?btn('adjust:'+i,manual?'撤销改判':'等价，改判为对','plain flat'):''}</div>
  <div class="compare"><span class="small">你的答案</span><code>${esc(t.ans[i])||'—'}</code></div>
- <div class="compare"><span class="small">老师写法</span><code>${esc(a.a)}</code></div></div>`;
+ <div class="compare teacher"><span class="small">老师写法</span><code>${esc(a.a)}</code></div></div>`;
  }).join('')}
  <details><summary>判分说明</summary><p class="sub">按空计分，识别常见等价表达式，忽略一般代码间距。字符串内空格和字母大小写会保留。未运行你的 Java 代码。若其他正确写法未识别，可在本题最近一次作答里手动改判，并同步成绩与错题本。</p></details>
  <hr><details><summary>展开原题</summary>${statement(q)}</details></div>`;
@@ -1143,7 +1161,21 @@ document.addEventListener('change',e=>{
  if(e.target.id==='filter'){listFilter=e.target.value;renderList();}
 });
 document.addEventListener('keydown',e=>{
- if(e.isComposing||dialog.open||view!=='test'||e.key!=='Enter'||e.target.dataset.blank===undefined)return;
+ if(e.isComposing||e.keyCode===229||dialog.open||view!=='test'||e.target.dataset.blank===undefined)return;
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+   if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+   e.preventDefault();
+   if(clockTick())return;
+   const index=Number(e.target.dataset.blank)+(e.key==='ArrowDown'?1:-1);
+   const field=app.querySelector('input[data-blank="'+index+'"]');
+   if(field){
+     field.focus({preventScroll:true});
+     field.setSelectionRange(field.value.length,field.value.length);
+     field.scrollIntoView({block:'nearest',inline:'nearest'});
+   }
+   return;
+ }
+ if(e.key!=='Enter')return;
  e.preventDefault();
  const next=app.querySelector('[data-blank="'+(Number(e.target.dataset.blank)+1)+'"]');
  if(next)next.focus();
