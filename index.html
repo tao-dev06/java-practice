@@ -143,7 +143,7 @@ select{appearance:none;padding-right:36px;background:white url("data:image/svg+x
 .palette button.flagged:after{content:"";position:absolute;top:-4px;right:-4px;background:#f5b739;width:10px;height:10px;border:2px solid white;border-radius:50%}
 .testgrid{display:grid;grid-template-columns:minmax(325px,34fr) minmax(0,66fr);gap:16px;align-items:start}
 .task{padding:19px 21px;max-height:calc(100dvh - 176px);overflow:auto}
-.task h1{font-size:22px;letter-spacing:-.4px;line-height:1.45;margin:10px 0 14px}
+.task h1{font-size:22px;letter-spacing:-.4px;line-height:1.45}
 .task .flag{padding:4px 7px}
 .flag.set{background:#fff6dd;color:#965a00}
 .stem{overflow-wrap:anywhere;font-size:16px;line-height:1.78}
@@ -324,6 +324,25 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
 .qcell[aria-current]{outline:2px solid var(--dark);outline-offset:1px;font-weight:750}
 .qcell.new[aria-current]{background:#0b6656;color:white;border-color:#0b6656}
 .qcell:hover:not(:disabled){outline:2px solid var(--green);outline-offset:1px;color:var(--dark);background:var(--mint)}
+.skull{width:16px;height:16px;flex:none;display:block}
+.skull.later{color:#c82e3b}
+.skull.skim{color:#ce6604}
+.studyKey,.studyKey span,.studyTitle,.studyBadge,.mapSkulls{display:flex;align-items:center}
+.studyKey{justify-content:space-evenly;flex:none;gap:8px;padding:8px 5px;background:#fcfdfc;border-top:1px solid var(--line);font-size:12px;color:#475a56}
+.studyKey span,.studyBadge{gap:4px}
+.studyTitle{flex-wrap:wrap;gap:5px 9px}
+.task .studyTitle{margin:10px 0 14px}
+.task .studyTitle h1{margin:0;min-width:0}
+.studyBadge{padding:3px 7px;font-size:12px;font-weight:600;line-height:1.5;border-radius:6px;max-width:100%}
+.studyBadge.later{background:#ffedef;color:#aa2331}
+.studyBadge.skim{background:#fff2db;color:#944908}
+.qcells:has(.mapSkulls) .qcell{height:40px}
+.qcell:has(.mapSkulls){padding-top:14px}
+.mapSkulls{position:absolute;justify-content:center;inset:2px 0 auto;pointer-events:none}
+.mapSkulls .skull{width:14px;height:14px;filter:drop-shadow(0 0 1px white)}
+.mapSkulls:has(svg+svg) .skull{width:12px;height:12px}
+.qcell.marked .mapSkulls:has(svg+svg){top:4px;left:5px}
+.qcell.new[aria-current] .mapSkulls .skull{background:#fff;border-radius:5px;filter:none}
 @media(min-width:1150px){
  .deskGrid:has(.qmap:not([hidden])){grid-template-columns:clamp(224px,17.3vw,249px) minmax(305px,33fr) minmax(0,67fr)}
  .deskGrid:has(.qmap:not([hidden])) .task{padding:17px}
@@ -961,7 +980,9 @@ function renderList(){
  el('listCount').textContent=list.length+' 题';
  el('listContent').innerHTML=list.map(q=>{
   const s=record(q.id);
-  return `<div class="listRow"><div class="name"><strong>${esc(q.t)}</strong><div class="sub">${tags(q)}${q.v.length>1?' · '+q.v.length+' 种解法':''}${s.attempts?' · 练过 '+s.attempts+' 次':''}</div></div><span class="tag ${s.wrong?'bad':s.attempts?'ok':''}">${statusOf(q.id)==='draft'?'待批改':s.wrong?s.miss.length+' 个错空':s.attempts?'已答对':'未练习'}</span>${btn('one:'+q.id,statusOf(q.id)==='draft'?'继续':s.attempts?'重练':'练习')}</div>`;
+  const title=`<strong>${esc(q.t)}</strong>`,badges=isW?'':studyBadges(q);
+  const heading=badges?`<div class="studyTitle">${title}${badges}</div>`:title;
+  return `<div class="listRow"><div class="name">${heading}<div class="sub">${tags(q)}${q.v.length>1?' · '+q.v.length+' 种解法':''}${s.attempts?' · 练过 '+s.attempts+' 次':''}</div></div><span class="tag ${s.wrong?'bad':s.attempts?'ok':''}">${statusOf(q.id)==='draft'?'待批改':s.wrong?s.miss.length+' 个错空':s.attempts?'已答对':'未练习'}</span>${btn('one:'+q.id,statusOf(q.id)==='draft'?'继续':s.attempts?'重练':'练习')}</div>`;
  }).join('')||empty(isW&&!wrongs().length?'暂无错题':'没有匹配的题目',isW&&!wrongs().length?'批改后，答错的题会自动记在这里。':'试试换一个关键词或来源。');
 }
 function empty(title,body){return `<div class="empty">${icon('book')}<strong>${title}</strong><span class="sub">${body}</span>${btn('nav:home','去练习','primary')}</div>`}
@@ -1034,6 +1055,27 @@ function statusOf(id){
 }
 const labels={new:'未做',draft:'待批改',pass:'答对',miss:'答错'};
 const symbolOf={new:'',draft:'•',pass:'✓',miss:'×'};
+// Study suggestions belong to the question bank, independent of the student's
+// own flags, grades and paper selection. Two exercises have method-specific advice.
+const studyLabels={later:'最后再练',skim:'简要复习'};
+const studyPlan={
+ 78:[['later']],79:[['later']],80:[['later']],
+ 82:[['skim','顺序查找'],['later','二分查找']],83:[['skim']],
+ 85:[['later']],88:[['later']],90:[['skim']],92:[['later']],93:[['later']],
+ 95:[['skim','投票法']],102:[['skim']],103:[['skim']],104:[['skim']]
+};
+function skull(level){
+ return `<svg class="skull ${level}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+ <path fill="currentColor" d="M12 1C5.8 1 1.5 5.1 1.5 11c0 3.2 1.6 5.2 4.7 6.2v3.5c0 1 .7 1.8 1.7 1.8h1.6v-3.3h1.7v3.3h1.6v-3.3h1.7v3.3h1.6c1 0 1.7-.8 1.7-1.8v-3.5c3.1-1 4.7-3 4.7-6.2C22.5 5.1 18.2 1 12 1Z"/>
+ <g fill="white"><circle cx="7.4" cy="11.3" r="3"/><circle cx="16.6" cy="11.3" r="3"/><path d="M12 13.7 9.9 17h4.2Z"/></g></svg>`;
+}
+function studyText([level,method]){
+ return (method?method+' · ':'')+studyLabels[level];
+}
+function studyBadges(q,v){
+ return (studyPlan[q.id]||[]).filter(([,method])=>!v||!method||v.method===method)
+  .map(mark=>`<span class="studyBadge ${mark[0]}" title="复习建议">${skull(mark[0])}<span>${v?studyLabels[mark[0]]:studyText(mark)}</span></span>`).join('');
+}
 function mapContents(){
  const counts={new:0,draft:0,pass:0,miss:0},now=current().id;
  const sections=groups.map((g,j)=>{
@@ -1043,14 +1085,18 @@ function mapContents(){
     const status=statusOf(q.id),flag=bookTask(q.id)?.flag;
     counts[status]++;
     if(status==='pass'||status==='miss')done++;
-    const name=esc(tags(q)+' · '+q.t+' · '+labels[status]+(flag?' · 已标记':''));
-    return btn('pick:'+q.id,`<span>${q.n}</span><i aria-hidden="true">${symbolOf[status]}</i>`,
+    const plan=studyPlan[q.id];
+    const hints=plan?' · 复习建议 · '+plan.map(studyText).join('，'):'';
+    const marks=plan?`<span class="mapSkulls">${plan.map(([level])=>skull(level)).join('')}</span>`:'';
+    const name=esc(tags(q)+' · '+q.t+' · '+labels[status]+(flag?' · 已标记':'')+hints);
+    return btn('pick:'+q.id,`<span>${q.n}</span>${marks}<i aria-hidden="true">${symbolOf[status]}</i>`,
        'qcell '+status+(flag?' marked':''),`title="${name}" aria-label="${name}" ${q.id===now?'aria-current="step"':''}`);
   }).join('');
   return `<section class="qgroup"><h3><strong>${g}</strong><span>${topics[j]}</span><small>${done}/${qs.length}</small></h3><div class="qcells">${cells}</div></section>`;
  }).join('');
  const legend=Object.keys(labels).map(k=>`<span><i class="${k}" aria-hidden="true">${symbolOf[k]}</i>${labels[k]}<b>${counts[k]}</b></span>`).join('');
- return `<div class="qlegend">${legend}</div><div class="qscroll" id="qscroll">${sections}</div>`;
+ const key=Object.entries(studyLabels).map(([level,label])=>`<span>${skull(level)}${label}</span>`).join('');
+ return `<div class="qlegend">${legend}</div><div class="qscroll" id="qscroll">${sections}</div><div class="studyKey" title="复习建议，不影响抽题和判分">${key}</div>`;
 }
 function mapControl(){
  const open=mapOpen();
@@ -1296,7 +1342,7 @@ function test(){
  app.innerHTML=`${heading}<div class="testgrid${desk?' deskGrid':''}">
  ${desk?`<aside class="pane qmap" aria-label="题库总览" id="qmap" ${mapOpen()?'':'hidden'}>${mapContents()}</aside>`:''}
  <section class="task pane"><div class="spread"><span class="tag">${tags(q)}</span>${finished?'':btn('flag',icon('flag')+(t.flag?'已标记':'标记'),'flag plain'+(t.flag?' set':''),`aria-pressed="${!!t.flag}"`)}</div>
- <h1>${esc(q.t)}</h1>
+ <div class="studyTitle"><h1>${esc(q.t)}</h1>${r.mode==='single'?studyBadges(q,v):''}</div>
  ${v.method?`<p class="sub" style="margin-bottom:10px">原解 ${t.vi+1} · ${v.method}</p>`:''}
  ${t.checked?review(t):statement(q)+(q.tip&&!exam?`<details><summary>思路提示</summary><p class="sub">${esc(q.tip)}</p></details>`:'')}
  </section>
