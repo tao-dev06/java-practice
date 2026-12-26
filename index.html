@@ -1258,7 +1258,7 @@ document.addEventListener('keydown',e=>{
 function methodBodies(v){
  const bodies=[];
  for(let i=0;i<v.lines.length;i++){
-   const head=v.lines[i].match(/^\s*public\s+(?:static\s+)?(?:[\w<>\[\]]+\s+)?(\w+)\s*\([^)]*\)\s*\{\s*$/);
+   const head=v.lines[i].match(/^\s*public\s+(static\s+)?(?:[\w<>\[\]]+\s+)?(\w+)\s*\([^)]*\)\s*\{\s*$/);
    if(!head)continue;
    const start=i;
    let depth=1;
@@ -1266,20 +1266,24 @@ function methodBodies(v){
      const code=v.lines[++i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g,'');
      for(const ch of code)depth+=ch==='{'?1:ch==='}'?-1:0;
    }
-   if(depth===0)bodies.push({name:head[1],start:v.sourceRows[start],end:v.sourceRows[i],lines:i-start-1});
+   if(depth===0)bodies.push({name:head[2],isStatic:!!head[1],draftIndex:bodies.length,
+     start:v.sourceRows[start],end:v.sourceRows[i],lines:i-start-1});
  }
- return bodies;
+ // Keep static helpers and main visible if the program has instance methods.
+ // Draft keys retain their original source order even when a method is skipped.
+ const instance=bodies.filter(body=>!body.isStatic);
+ return instance.length?instance:bodies;
 }
 function methodEditors(rows,bodies){
  let result='',from=0;
- bodies.forEach(({name,start,end,lines},i)=>{
+ bodies.forEach(({name,start,end,lines,draftIndex},i)=>{
    const label=`第 ${i+1} 段 · ${name}`;
    const size=Math.min(7,Math.max(3,lines));
    const toggle=bodies.length>1?btn('compareOne:'+i,'对照本段','plain flat',`aria-controls="methodRef${i}" aria-expanded="false"`):'';
    result+=rows.slice(from,start+1).join('');
    result+=`<div class="methodBlock">
      <div class="methodDraft"><div class="spread"><label for="methodText${i}">${label}</label>${toggle}</div>
-     <textarea id="methodText${i}" data-method="${i}" data-rows="${size}" rows="${size}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" placeholder="补写方法体，无需输入外层大括号"></textarea></div>
+     <textarea id="methodText${i}" data-method="${draftIndex}" data-rows="${size}" rows="${size}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" placeholder="补写方法体，无需输入外层大括号"></textarea></div>
      <div class="methodRef" id="methodRef${i}" hidden><strong>老师写法</strong>${rows.slice(start+1,end).join('')}</div>
    </div>`;
    from=end;
