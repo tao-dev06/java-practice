@@ -150,8 +150,13 @@ select{appearance:none;padding-right:36px;background:white url("data:image/svg+x
 .stem p{margin-bottom:7px;white-space:pre-wrap}
 .stem .fieldname{font-weight:650;font-size:14px;display:block;margin:12px 0 3px}
 .examples{display:flex;gap:10px;flex-wrap:wrap;margin:9px 0}
-.example{padding:10px 13px;border-radius:9px;background:#f3f6f7;min-width:0;flex:1 1 128px}
-.example pre{font:14px/1.5 var(--mono);margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.example{padding:10px;border-radius:9px;background:#f3f6f7;min-width:min(120px,100%);max-width:100%;flex:1 1 max-content}
+.sampleTitle{display:flex;align-items:center;gap:8px;line-height:1.55}
+.sampleTitle span{margin-left:auto;font-size:12px}
+.example:has(pre[tabindex]) .sampleTitle span::before{content:"↔ 横向滚动";margin-right:12px;color:var(--green)}
+.example pre{font:14px/1.6 var(--mono);margin:5px 0 0;white-space:pre;overflow-wrap:normal;word-break:normal;overflow-x:auto;scrollbar-color:#82a69f transparent;tab-size:4;font-variant-ligatures:none}
+.example pre[tabindex]{padding-bottom:4px}
+.example pre:focus-visible{outline:2px solid #29ae9080;outline-offset:2px;border-radius:3px}
 summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
 .task details{margin-top:6px}
 .editor{overflow:hidden}
@@ -1085,20 +1090,37 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!dialog.open&&el('qmap')&&mapOpen())setMap(false);
 });
 
+// Only overflowing examples need a scroll hint and a keyboard stop. Widths
+// change when the question map or a collapsed review is opened.
+const sampleWidths=new ResizeObserver(entries=>{
+ for(const {target:pre} of entries){
+   if(pre.scrollWidth>pre.clientWidth)pre.tabIndex=0;
+   else pre.removeAttribute('tabindex');
+ }
+});
+function sampleCard(e){
+ const text=e.values.join('\n'),count=text.split('\n').length;
+ const label=esc(e.k);
+ return `<div class="example"><div class="sampleTitle small">${label}<span>${count} 行</span></div><pre aria-label="${label}，共 ${count} 行"><span>${esc(text)}</span></pre></div>`;
+}
 function statement(q){
  let body='',demo=[],aside=[],ex=null;
  for(const line of q.p){
    const m=line.match(/^(描述|输入|输出|提示|作业要求|进阶|解释|样例输入\d*|样例输出\d*|示例\d*)：(.*)$/s);
    if(m){
     ex=null;
-    if(m[1].startsWith('样例')||m[1].startsWith('示例')){
-     ex={k:m[1],values:m[2]?[m[2]]:[]};demo.push(ex);
+    const inlineArray=(m[1]==='输入'||m[1]==='输出')&&m[2].startsWith('[');
+    if(m[1].startsWith('样例')||m[1].startsWith('示例')||inlineArray){
+     ex={k:m[1],values:m[2]?[m[2]]:[]};
+     const pair=demo.at(-1);
+     if(pair?.length===1&&pair[0].k.includes('输入')&&ex.k.includes('输出'))pair.push(ex);
+     else demo.push([ex]);
     }else if(['提示','进阶','解释'].includes(m[1]))aside.push(line);
     else body+=`${m[1]==='描述'?'':`<span class="fieldname">${m[1]}</span>`}<p>${esc(m[2])}</p>`;
    }else if(ex)ex.values.push(line);
    else body+=`<p>${esc(line)}</p>`;
  }
- if(demo.length)body+=`<div class="examples">${demo.map(e=>`<div class="example"><div class="small">${esc(e.k)}</div><pre>${esc(e.values.join('\n'))}</pre></div>`).join('')}</div>`;
+ for(const group of demo)body+=`<div class="examples">${group.map(sampleCard).join('')}</div>`;
  if(aside.length)body+=`<details><summary>题目补充信息</summary>${aside.map(a=>`<p>${esc(a)}</p>`).join('')}</details>`;
  return `<div class="stem">${body}</div>`;
 }
@@ -1280,6 +1302,8 @@ function test(){
  </section>
  <section class="pane editor">${codePanel(t)}
  <div class="codeFoot spread">${controls}<div class="row">${right}</div></div></section></div>`;
+ sampleWidths.disconnect();
+ app.querySelectorAll('.example pre').forEach(pre=>sampleWidths.observe(pre));
  window.scrollTo(0,0);
  if(desk){el('qscroll').scrollTop=mapTop;showPlace();}
  if(!rawCode){
