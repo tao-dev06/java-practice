@@ -157,6 +157,14 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
 .editor{overflow:hidden}
 .codebar{padding:13px 17px;border-bottom:1px solid var(--line);background:#fdfefe}
 .codebar .file{font:600 15px var(--mono);display:flex;align-items:center;gap:6px}
+.docsOnly .extraComment{display:none}
+.commentSwitch{color:var(--green);background:#fff;box-shadow:inset 0 0 0 1px #93c7b9}
+.commentSwitch[aria-pressed=true]{background:var(--mint)}
+.codebar:has(.commentSwitch) .row{margin-left:auto}
+@media(max-width:650px){
+ .codebar:has(.commentSwitch) .small{display:none}
+ .codebar:has(.commentSwitch) .flat{font-size:13px;padding:6px 8px}
+}
 .file .ic{color:var(--green)}
 .codepane{max-height:calc(100dvh - 310px);min-height:235px;overflow:auto;font:15px/1.72 var(--mono);padding:14px 0 18px;font-variant-ligatures:none;scrollbar-color:#c4d6d3 transparent;tab-size:4}
 .codeRow{display:grid;grid-template-columns:48px 1fr;line-height:1.83;align-items:baseline;padding-right:16px}
@@ -916,7 +924,14 @@ function blankMarkup(t,a,i,k){
 }
 function codeRows(t,entries){
  const v=variant(t), lines=v.raw.split('\n');
+ // The bank already maps each Java line to its exact row in the annotated solution.
+ const codeAt=new Map(v.sourceRows.map((row,i)=>[row,v.lines[i]]));
+ let inDoc=false;
  return lines.map((line,k)=>{
+   const code=codeAt.get(k),standalone=code===undefined;
+   const doc=standalone&&(inDoc||/^\s*\/\*\*/.test(line));
+   inDoc=doc&&!line.includes('*/');
+   const optional=standalone&&!doc&&line.trim().length>0;
    const ids=entries.flatMap((a,i)=>a.l===k?[i]:[]);
    let pos=0,txt='';
    for(const i of ids){
@@ -925,8 +940,13 @@ function codeRows(t,entries){
       txt+=blankMarkup(t,a,i,k);
       pos=a.s+a.a.length;
    }
-   txt+=/^\s*(\/\*|\*)/.test(line)?`<span class="comm">${esc(line)}</span>`:color(line.slice(pos));
-   return `<div class="codeRow ${ids.length?'tofill':''} ${ids.some(i=>t.checked&&!correct(t,i))?'fail':''}"><span class="lnum">${k+1}</span><div class="source">${txt||' '}</div></div>`;
+   if(standalone)txt=line?`<span class="comm">${esc(line)}</span>`:'';
+   else{
+     txt+=color(code.slice(pos));
+     const tail=line.slice(code.length);
+     if(tail)txt+=`<span class="comm extraComment">${esc(tail)}</span>`;
+   }
+   return `<div class="codeRow ${optional?'extraComment':''} ${ids.length?'tofill':''} ${ids.some(i=>t.checked&&!correct(t,i))?'fail':''}"><span class="lnum">${k+1}</span><div class="source">${txt||' '}</div></div>`;
  }).join('');
 }
 function codePanel(t){
@@ -944,7 +964,23 @@ function codePanel(t){
       btn('locate','定位空格',canPreview?'plain flat answerTools':'flat active');
    if(canPreview)tools+=btn('preview','查看完整代码','flat active','aria-controls="codepane" aria-expanded="false"');
  }
- return `<div class="spread codebar"><span class="file">${icon('logo')} ${fn}</span><div class="row gapless">${tools}</div></div><div class="codepane" id="codepane">${data}</div>`;
+ const toggleable=round.mode!=='single'&&!rawCode;
+ if(toggleable)tools+=btn('comments',round.showComments?'隐藏注释':'显示注释','flat commentSwitch',
+    `aria-controls="codepane" aria-pressed="${!!round.showComments}" title="切换普通注释，保留文档注释"`);
+ return `<div class="spread codebar"><span class="file">${icon('logo')} ${fn}</span><div class="row gapless">${tools}</div></div><div class="codepane${toggleable&&!round.showComments?' docsOnly':''}" id="codepane">${data}</div>`;
+}
+function toggleComments(button){
+ if(view!=='test'||round.mode==='single'||rawCode)return;
+ const pane=el('codepane');
+ const top=Math.max(0,pane.getBoundingClientRect().top);
+ const anchor=[...pane.querySelectorAll('.codeRow:not(.extraComment)')].find(row=>row.getBoundingClientRect().bottom>top);
+ const y=anchor?.getBoundingClientRect().top;
+ round.showComments=!round.showComments;
+ pane.classList.toggle('docsOnly',!round.showComments);
+ button.textContent=round.showComments?'隐藏注释':'显示注释';
+ button.setAttribute('aria-pressed',String(round.showComments));
+ if(anchor&&pane.scrollHeight>pane.clientHeight)pane.scrollTop+=anchor.getBoundingClientRect().top-y;
+ save();
 }
 // Keep the original inputs, text selections and scroll position while viewing the teacher's code.
 const draftPanels=new WeakMap();
@@ -1217,6 +1253,7 @@ document.addEventListener('click',e=>{
   case 'result':summary(round);break;
   case 'firstWrong':openRound(round,round.items.findIndex(t=>!full(t)));break;
   case 'preview':togglePreview(b);break;
+  case 'comments':toggleComments(b);break;
   case 'source':rawCode=!rawCode;test();break;
   case 'copy':copyTask();break;
   case 'adjust':changeMark(n);break;
