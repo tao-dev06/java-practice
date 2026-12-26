@@ -370,80 +370,9 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
 .studyTitle{flex-wrap:wrap;gap:5px 9px}
 .task .studyTitle{margin:10px 0 14px}
 .task .studyTitle h1{margin:0;min-width:0}
-.task .studyTitle:has(.studyBadge){margin-top:0;row-gap:0;--fireSpace:22px}
-.task .studyTitle:has(.studyBadge[data-count="2"]){--fireSpace:26px}
-.task .studyTitle:has(.studyBadge[data-count="3"]){--fireSpace:31px}
-.task .studyTitle:has(.studyBadge)>*{margin-top:var(--fireSpace)}
-.studyBadge{
- --edge:#e30919;--fire:#ff4a16;--brow:#ff9676;--pupil:#ff381c;--rim:#ee3b20;
- --glare:#fa310a59;--wash:#8d120e;--coal:#26070e;--metal:#540914;
- position:relative;isolation:isolate;gap:0;padding:2px 10px 2px 4px;border-radius:8px;
- font-size:13px;font-weight:700;line-height:1.5;max-width:100%;white-space:nowrap;
- background:radial-gradient(ellipse at 25% 110%,var(--wash),transparent 67%),
-            linear-gradient(167deg,var(--metal),var(--coal) 65%,var(--metal));
- border:1px solid var(--rim);box-shadow:inset 0 1px #ffd78260,inset 0 -2px #12010a77,0 2px 7px var(--glare);
-}
-.studyBadge.skim{
- --edge:#ef5605;--fire:#ff9507;--brow:#ffdb82;--pupil:#ffac08;--rim:#ee840d;
- --glare:#ec83084a;--wash:#ac4904;--coal:#361604;--metal:#663009;
-}
-.studyBadge[data-count="3"]{--coal:#13040b;--wash:#c2160c;--metal:#4e0612;--glare:#ff2b0d80}
-.studyBadge>span{padding-left:6px;color:#fff1cb;text-shadow:0 1px 2px #1c0606,0 0 6px var(--fire)}
-.studyBadge.later>span{
- position:relative;isolation:isolate;padding-top:4px;color:#fff6cf;
- text-shadow:0 -1px 2px #7d1200,0 1px 2px #250300,0 0 5px #ff5e0d;
-}
-.labelFire{
- position:absolute;right:0;bottom:calc(50% - 1px);z-index:-1;width:4em;height:1.92em;
- overflow:visible;pointer-events:none;filter:drop-shadow(0 -1px 2px #ff480572);
-}
-.tongue{transform-box:fill-box;transform-origin:50% 100%}
-.studyBadge .skull{width:32px;height:32px;overflow:visible;pointer-events:none}
-.firePlume{filter:drop-shadow(0 0 2px var(--glare))}
-.studyBadge[data-count="2"] .skull:nth-child(2){width:36px;height:36px}
-.studyBadge[data-count="3"] .skull:first-child{width:30px;height:30px}
-.studyBadge[data-count="3"] .skull:nth-child(2){width:34px;height:34px}
-.studyBadge[data-count="3"] .skull:nth-child(3){width:38px;height:38px;z-index:1}
-.studyBadge:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 11px var(--glare),inset 0 -2px 7px var(--glare);pointer-events:none}
-.blaze,.lick,.flameCore{transform-origin:22px 26px}
-.embers path{transform-box:fill-box;transform-origin:center}
-.fireEyes{filter:drop-shadow(0 0 1.8px var(--pupil))}
-@media(prefers-reduced-motion:no-preference){
- .studyBadge:before{animation:heatGlow 1.65s ease-in-out infinite alternate}
- .tongue{animation:letterLift .71s ease-in-out var(--phase) infinite alternate}
- .blaze{animation:flameWave 1.15s ease-in-out var(--phase) infinite,flameLift .53s ease-in-out var(--phase) infinite alternate}
- .lick{animation:flameLift .43s ease-in-out var(--phase) infinite alternate}
- .lick.right{animation-duration:.59s;animation-direction:alternate-reverse}
- .flameCore{animation:flameLift .38s ease-in-out var(--phase) infinite alternate-reverse}
- .embers path{animation:emberRise 1.27s ease-out var(--phase) infinite}
- .embers path:nth-child(2){animation-duration:1.56s;animation-delay:calc(var(--phase) - .86s)}
- .embers path:nth-child(3){animation-duration:1.04s;animation-delay:calc(var(--phase) - .34s)}
- .fireEyes{animation:heatGlow .97s ease-in-out var(--phase) infinite alternate-reverse}
-}
-@keyframes heatGlow{from{opacity:.44}to{opacity:1}}
-@keyframes letterLift{
- 0%{transform:skewX(-6deg) scaleY(.94)}
- 38%{transform:skewX(6deg) scaleY(1.06)}
- 70%{transform:skewX(-4deg) scaleY(.96)}
- 100%{transform:skewX(3deg) scaleY(1.05)}
-}
-@keyframes flameLift{
- 0%{transform:skewX(4deg) scaleY(.9)}
- 44%{transform:skewX(-2deg) scaleY(1.03)}
- 70%{transform:skewX(1deg) scaleY(.94)}
- 100%{transform:skewX(-5deg) scaleY(1.06)}
-}
-@keyframes flameWave{
- 0%,100%{d:path("M5 29 C-3 14 12 11 8 -5 C15 -1 12 6 17 5 C12 -9 24 -8 21 -24 C35 -12 22 -5 29 1 C31 3 35 -5 34 -10 C44 1 34 9 40 15 C45 22 40 30 34 34 L9 34Z")}
- 34%{d:path("M5 29 C-3 14 5 5 4 -12 C15 -3 11 -1 14 0 C18 -17 11 -9 26 -24 C17 -9 36 -11 29 6 C37 3 30 4 39 -7 C36 8 44 6 40 15 C45 22 40 30 34 34 L9 34Z")}
- 69%{d:path("M5 29 C-3 14 14 8 6 -6 C12 -5 17 2 16 6 C27 -6 10 -11 19 -24 C19 -13 33 -11 29 -1 C36 -3 30 -8 33 -15 C40 -1 34 2 40 15 C45 22 40 30 34 34 L9 34Z")}
-}
-@keyframes emberRise{
- 0%{transform:translate(0,10px) scale(.3);opacity:0}
- 24%{opacity:1}
- 54%{transform:translate(-2px,-6px) scale(.98);opacity:1}
- 100%{transform:translate(4px,-22px) scale(.28);opacity:0}
-}
+.studyBadge{padding:3px 7px;font-size:12px;font-weight:600;line-height:1.5;border-radius:6px;max-width:100%}
+.studyBadge.later{background:#ffedef;color:#aa2331}
+.studyBadge.skim{background:#fff2db;color:#944908}
 .qcells:has(.mapSkulls) .qcell{height:40px}
 .qcell:has(.mapSkulls){padding-top:14px}
 .mapSkulls{position:absolute;justify-content:center;inset:2px 0 auto;pointer-events:none}
@@ -1240,57 +1169,12 @@ function skull(level){
 function studyIcons([level,,count=1]){
  return skull(level).repeat(count);
 }
-// Only the large title badges get animated artwork. Each skull has its own
-// gradient IDs and timing so the fire doesn't move in lockstep.
-function burningSkulls([level,,count=1]){
- return Array.from({length:count},(_,i)=>{
-   const id=`fire-${level}-${i}`;
-   const strength=count===3 ? [.75,.94,1.16][i] : count===2 ? [.79,1.09][i] : level==='skim' ? .91 : .98;
-   return `<svg class="skull ${level}" viewBox="0 0 44 44" aria-hidden="true" focusable="false" style="--phase:${[0,-.47,-.83][i]}s">
-    <defs>
-     <linearGradient id="${id}-flame" x2="0" y2="1">
-      <stop stop-color="var(--edge)"/><stop offset=".4" stop-color="var(--fire)"/><stop offset=".75" stop-color="#ffb11c"/><stop offset="1" stop-color="#fff59d"/>
-     </linearGradient>
-     <linearGradient id="${id}-bone" x2=".17" y2="1">
-      <stop stop-color="#fffade"/><stop offset=".37" stop-color="var(--brow)"/><stop offset="1" stop-color="var(--fire)"/>
-     </linearGradient>
-    </defs>
-    <g class="firePlume" transform="translate(0 21) scale(1 ${strength}) translate(0 -21)">
-     <g fill="url(#${id}-flame)">
-      <path class="blaze" d="M5 29 C-3 14 12 11 8 -5 C15 -1 12 6 17 5 C12 -9 24 -8 21 -24 C35 -12 22 -5 29 1 C31 3 35 -5 34 -10 C44 1 34 9 40 15 C45 22 40 30 34 34 L9 34Z"/>
-      <path class="lick" d="M10 32C-4 25 6 15 1 4C10 10 4 14 11 17Q15 20 10 32Z"/>
-      <path class="lick right" d="M34 33C48 23 38 17 43 2C33 12 42 14 33 17Q29 21 34 33Z"/>
-     </g>
-     <path class="flameCore" fill="#ffdb42" d="M4 26C1 17 15 11 11 2Q16 2 17 9C24 3 18 -4 25 -12C22 1 31 -2 28 9Q33 8 35 1C34 13 43 18 39 27L28 36H13Z"/>
-     <path fill="#fff9ac" d="M6 22Q11 18 12 10L17 13Q23 8 24 2L27 13L34 9L38 25Z"/>
-     <g class="embers" fill="var(--fire)"><path d="M5 1l3 -6 -1 7Z"/><path d="M33 -5l4 -6 -2 7Z"/><path d="M13 -7l1 -5 2 4Z"/></g>
-    </g>
-    <path fill="url(#${id}-bone)" stroke="#350913" stroke-width="2.3" stroke-linejoin="round" d="M22 5C10 5 4 12 5 21L7 25 6 30 13 33 14 39 20 41H24L30 39 31 33 38 30 37 25 39 21C40 12 34 5 22 5Z"/>
-    <path fill="var(--edge)" opacity=".65" d="M6 20L10 24 13 28 8 29 15 32 16 38 13 33 6 30 7 25ZM38 20L34 24 31 28 36 29 29 32 28 38 31 33 38 30 37 25Z"/>
-    <path fill="#fff3cf" d="M9 16Q12 6 25 8Q16 9 9 16M12 16L20 20 18 17ZM32 16L24 20 26 17Z"/>
-    <path fill="#240710" d="M9 18L20 22C21 32 6 30 9 18ZM35 18L24 22C23 32 38 30 35 18ZM22 26L19 32 22 31 25 32ZM15 35L17 36 18 40H16ZM20 35H21V41H19ZM24 35L25 41H23V35ZM27 36L29 35 28 40H26ZM19 5L23 11 20 12 24 16 23 13 26 11 22 5Z"/>
-    <g class="fireEyes" fill="var(--pupil)"><path d="M11 22L18 24Q14 28 11 22M33 22L26 24Q30 28 33 22"/></g>
-   </svg>`;
- }).join('');
-}
 function studyText([level,method]){
  return (method?method+' · ':'')+studyLabels[level];
 }
-// Keep the four characters as ordinary selectable text in front of the fire.
-function labelFire(){
- const tongues=[.72,.84,.98,1.14].map((height,i)=>
-  `<g transform="translate(${i*13} 24) scale(1 ${height})"><g class="tongue" style="--phase:${[0,-.53,-.24,-.68][i]}s">
-   <path fill="url(#letterFlame)" d="M-1 0 Q-3 -5 1 -9 Q3 -11 1 -16 Q5 -14 4 -10 C10 -15 3 -18 10 -24 C7 -16 14 -15 10 -9 Q13 -11 14 -14 C13 -9 18 -6 14 0Z"/>
-   <path fill="#ffdb49" d="M0 -4 Q0 -9 3 -11 Q2 -8 6 -7 C5 -11 9 -12 8 -17 Q13 -12 9 -7 L13 -10 Q12 -7 14 -4Z"/>
-  </g></g>`).join('');
- return `<svg aria-hidden="true" focusable="false" class="labelFire" viewBox="0 0 52 24" preserveAspectRatio="none">
-  <defs><linearGradient id="letterFlame" x2="0" y2="1">
-   <stop stop-color="#db0311"/><stop offset=".46" stop-color="#ff470b"/><stop offset=".77" stop-color="#ff9b13"/><stop offset="1" stop-color="#ff3900" stop-opacity="0"/>
-  </linearGradient></defs>${tongues}</svg>`.replace(/>\s+</g,'><');
-}
 function studyBadges(q,v){
  return (studyPlan[q.id]||[]).filter(([,method])=>!v||!method||v.method===method)
-  .map(mark=>`<span class="studyBadge ${mark[0]}" data-count="${mark[2]||1}" title="复习建议">${burningSkulls(mark)}<span>${mark[0]==='later'?labelFire():''}${v?studyLabels[mark[0]]:studyText(mark)}</span></span>`).join('');
+  .map(mark=>`<span class="studyBadge ${mark[0]}" title="复习建议">${studyIcons(mark)}<span>${v?studyLabels[mark[0]]:studyText(mark)}</span></span>`).join('');
 }
 function mapContents(){
  const counts={new:0,draft:0,pass:0,miss:0},now=view==='study'?state.reading.id:current().id;
