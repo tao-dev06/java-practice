@@ -342,6 +342,10 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
 .mapSkulls .skull{width:14px;height:14px;filter:drop-shadow(0 0 1px white)}
 .mapSkulls:has(svg+svg) .skull{width:12px;height:12px}
 .qcell.marked .mapSkulls:has(svg+svg){top:4px;left:5px}
+.mapSkulls:has(svg:nth-child(3)) .skull{width:min(12px,33.33%)}
+.qcell.marked:has(.mapSkulls svg:nth-child(3)):before{width:6px;height:6px}
+.qcell.marked .mapSkulls:has(svg:nth-child(3)){top:6px;left:0}
+.qcell.marked .mapSkulls:has(svg:nth-child(3)) .skull{height:10px}
 .qcell.new[aria-current] .mapSkulls .skull{background:#fff;border-radius:5px;filter:none}
 @media(min-width:1150px){
  .deskGrid:has(.qmap:not([hidden])){grid-template-columns:clamp(224px,17.3vw,249px) minmax(305px,33fr) minmax(0,67fr)}
@@ -1061,20 +1065,23 @@ const studyLabels={later:'最后再练',skim:'简要复习'};
 const studyPlan={
  78:[['later']],79:[['later']],80:[['later']],
  82:[['skim','顺序查找'],['later','二分查找']],83:[['skim']],
- 85:[['later']],88:[['later']],90:[['skim']],92:[['later']],93:[['later']],
- 95:[['skim','投票法']],102:[['skim']],103:[['skim']],104:[['skim']]
+ 85:[['later']],88:[['later',null,3]],90:[['skim']],92:[['later']],93:[['later']],
+ 95:[['skim','投票法']],103:[['skim']]
 };
 function skull(level){
  return `<svg class="skull ${level}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
  <path fill="currentColor" d="M12 1C5.8 1 1.5 5.1 1.5 11c0 3.2 1.6 5.2 4.7 6.2v3.5c0 1 .7 1.8 1.7 1.8h1.6v-3.3h1.7v3.3h1.6v-3.3h1.7v3.3h1.6c1 0 1.7-.8 1.7-1.8v-3.5c3.1-1 4.7-3 4.7-6.2C22.5 5.1 18.2 1 12 1Z"/>
  <g fill="white"><circle cx="7.4" cy="11.3" r="3"/><circle cx="16.6" cy="11.3" r="3"/><path d="M12 13.7 9.9 17h4.2Z"/></g></svg>`;
 }
+function studyIcons([level,,count=1]){
+ return skull(level).repeat(count);
+}
 function studyText([level,method]){
  return (method?method+' · ':'')+studyLabels[level];
 }
 function studyBadges(q,v){
  return (studyPlan[q.id]||[]).filter(([,method])=>!v||!method||v.method===method)
-  .map(mark=>`<span class="studyBadge ${mark[0]}" title="复习建议">${skull(mark[0])}<span>${v?studyLabels[mark[0]]:studyText(mark)}</span></span>`).join('');
+  .map(mark=>`<span class="studyBadge ${mark[0]}" title="复习建议">${studyIcons(mark)}<span>${v?studyLabels[mark[0]]:studyText(mark)}</span></span>`).join('');
 }
 function mapContents(){
  const counts={new:0,draft:0,pass:0,miss:0},now=current().id;
@@ -1087,7 +1094,7 @@ function mapContents(){
     if(status==='pass'||status==='miss')done++;
     const plan=studyPlan[q.id];
     const hints=plan?' · 复习建议 · '+plan.map(studyText).join('，'):'';
-    const marks=plan?`<span class="mapSkulls">${plan.map(([level])=>skull(level)).join('')}</span>`:'';
+    const marks=plan?`<span class="mapSkulls">${plan.map(studyIcons).join('')}</span>`:'';
     const name=esc(tags(q)+' · '+q.t+' · '+labels[status]+(flag?' · 已标记':'')+hints);
     return btn('pick:'+q.id,`<span>${q.n}</span>${marks}<i aria-hidden="true">${symbolOf[status]}</i>`,
        'qcell '+status+(flag?' marked':''),`title="${name}" aria-label="${name}" ${q.id===now?'aria-current="step"':''}`);
