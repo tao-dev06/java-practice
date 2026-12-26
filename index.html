@@ -295,8 +295,45 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .boardHeader{display:flex;align-items:center;gap:19px;margin-bottom:14px}
-.boardHeader h2{display:flex;align-items:baseline;gap:10px}
 .boardHeader .row{margin-left:auto}
+.bankModes{display:flex;gap:3px;background:#e4ecea;padding:3px;border-radius:11px}
+.bankModes button{background:transparent;border:0;padding:7px 14px;white-space:nowrap;color:#526863}
+.bankModes button[aria-pressed=true]{color:#fff;background:var(--green);box-shadow:0 1px 3px #174a4230;border-radius:8px}
+.bankModes .ic{width:17px;height:17px}
+.bankCount{white-space:nowrap;font-weight:550;font-variant-numeric:tabular-nums}
+.reading .codebar .file{font-family:inherit;line-height:1.5;font-size:16px}
+.reading .codebar button{margin-left:auto}
+.methodDraft{margin:5px 14px 6px calc(40px + 4ch);background:#f6fbfa;border:1px solid #b6dcd3;border-radius:9px;overflow:hidden}
+.methodDraft:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #1ba38024}
+.methodDraft .spread{padding:4px 11px;min-height:32px;background:#eaf6f2;border-bottom:1px solid #d4eae4}
+.methodDraft label,.methodDraft .flat,.methodRef strong{font:600 13px/1.5 'Segoe UI','Microsoft YaHei UI',sans-serif;color:var(--dark)}
+.methodDraft label{cursor:text;overflow-wrap:anywhere}
+.methodDraft .flat{padding:2px 5px;color:var(--green)}
+.methodDraft textarea{display:block;resize:vertical;min-height:66px;width:100%;border:0;background:white;outline:none;padding:8px 12px;font:inherit;line-height:1.7;tab-size:4;color:#25364b;caret-color:var(--green);scroll-margin-top:110px}
+.methodDraft textarea::placeholder{color:#778a92;font:14px/1.7 'Segoe UI','Microsoft YaHei UI',sans-serif}
+.methodRef{margin:6px 0;background:#edfaf4;padding:7px 0}
+.methodRef strong{display:block;margin:0 0 4px calc(40px + 4ch);color:var(--green)}
+.writing .codebar .active{color:var(--green);border:1px solid #c3e6db}
+.reading .codebar{row-gap:6px}
+.reading #studyMethod{max-width:48%;text-overflow:ellipsis}
+.reading .codeFoot .small{white-space:nowrap}
+#studyMethod{padding-block:5px;font-size:14px;color:var(--dark);background-color:#f3faf7;border-color:#c6e6db;font-weight:550}
+.studyIdea{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.studyIdea h3,.studyFlag{color:var(--green)}
+.studyIdea .explain{margin:6px 0 0}
+.studyFlag{font-size:14px}
+.mapSearch{position:relative;margin:9px 12px 0}
+.mapSearch .ic{position:absolute;left:9px;top:9px;width:16px;height:16px;color:var(--mut);pointer-events:none}
+.mapSearch input[type=search]{font-size:13px;width:100%;padding:6px 8px 6px 31px;background:#f6f9f9;border-color:#e3ecea}
+.mapSearch input:focus{background:white}
+.qcell[hidden]{display:none}
+.noMatches{padding:16px 0;text-align:center}
+.searching .qcells{grid-template-columns:minmax(0,1fr);gap:5px}
+.searching .qcell{justify-content:start;height:auto;min-height:38px;padding:6px 10px 6px 6px;gap:5px}
+.searching .qcell>span:first-child{flex:none;width:20px;text-align:center}
+.searching .qcell:after{content:attr(data-name);text-align:left;font-size:13px;overflow-wrap:anywhere}
+.searching .qcell .mapSkulls{position:static;flex:none}
+.searching .qcell .mapSkulls .skull{width:11px;height:11px}
 .mapButton{color:var(--dark);background:white;gap:9px}
 .mapButton[aria-expanded=true]{color:var(--green);background:#e6f6f0;border-color:#badfd3}
 .mapArrow{display:block;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 2px 3px 3px}
@@ -361,11 +398,32 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
  .qgroup+.qgroup{border-top:0}
  .qcell{height:36px}
 }
+@media(max-width:900px){
+ .boardHeader{display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px}
+ .boardHeader .row{margin-left:0}
+ .mapSearch{margin-top:6px}
+ .reading .codebar{position:sticky;top:0;z-index:3}
+ .reading .codebar .ic{display:none}
+}
 @media(max-width:730px){
  .boardHeader{gap:8px;flex-wrap:wrap;margin-bottom:11px}
  .boardHeader .row{gap:4px}
- .boardHeader h2{width:100%;order:2;gap:8px;font-size:16px}
+ .boardHeader .bankModes{order:3;width:100%}
+ .boardHeader .bankCount{font-size:13px}
  .boardHeader button{font-size:13px;padding:7px 8px}
+ .boardHeader .bankModes button{flex:1;padding:7px 2px;gap:4px}
+ .boardHeader .mapButton{gap:6px}
+ .boardHeader .row button{padding-inline:5px}
+ .reading .codebar{gap:6px}
+ .reading #studyMethod{order:3;width:100%;max-width:none}
+ .methodDraft{margin-inline:30px 8px}
+ .methodRef strong{margin-left:30px}
+ .methodDraft textarea{font-size:15px;padding-inline:8px}
+ .methodDraft textarea::placeholder{font-size:12px}
+ .methodDraft .spread{gap:3px;flex-wrap:nowrap;padding:4px 6px}
+ .methodDraft .flat{flex:none}
+ .methodDraft label,.methodDraft .flat{font-size:12px}
+ .reading .codebar .flat{padding:6px}
  .mapButton{gap:5px}
  .qlegend span{font-size:12px}
  .qlegend{padding:10px 8px}
@@ -376,6 +434,15 @@ summary{font-size:14px;color:var(--green);font-weight:550;padding:5px 0}
  .deskGrid .codeFoot button{padding-inline:9px}
 }
 
+@media(max-width:425px){
+ .bankModes .ic,.mapButton .ic{display:none}
+ .boardHeader .mapButton{padding-inline:6px}
+ .boardHeader .bankCount{font-size:12px}
+ .boardHeader .row button{font-size:12px;padding-inline:4px}
+ .boardHeader{gap:6px}
+ .writing .codeFoot{gap:4px}
+ .writing .codeFoot button{padding:7px 9px}
+}
 .previewing .answerTools{display:none}
 .deskGrid .codebar [data-do="preview"]{min-width:105px}
 .deskGrid .codebar .row{margin-left:auto}
@@ -473,12 +540,12 @@ const record=id=>state.stats[id]||{attempts:0,bad:0,miss:[],last:[],serial:-1,wr
 function byWeight(arr,fn){
  return arr.map(obj=>[Math.random()**(1/Math.max(.01,fn(obj))),obj]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
 }
-function selectTask(q,mode,prev){
+function selectTask(q,mode,prev,selectedMethod){
  const past=record(q.id);
  const miss=past.miss||[];
  const focus=mode==='wrong'||(mode==='practice'&&miss.length&&Math.random()<.65);
- const vi=focus&&miss.length?Number(miss[Math.floor(Math.random()*miss.length)].split('/')[0]):
-     byWeight(q.v.map((_,i)=>i).filter(i=>q.v.length===1||i!==(prev?.vi??past.vi)),()=>1)[0];
+ const vi=selectedMethod??(focus&&miss.length?Number(miss[Math.floor(Math.random()*miss.length)].split('/')[0]):
+     byWeight(q.v.map((_,i)=>i).filter(i=>q.v.length===1||i!==(prev?.vi??past.vi)),()=>1)[0]);
  const v=q.v[vi],choices=v.slots;
  const hardMiss=a=>miss.includes(vi+'/'+a.key);
  const recent=prev?.vi===vi?prev.ks:past.vi===vi?past.last:[];
@@ -860,9 +927,10 @@ const bankMark=`<span class="bankText">题库</span>
 
 const el=id=>document.getElementById(id);
 const app=el('app'),dialog=el('dialog');
-let view='home', round=null, rawCode=false, listGroup='', listFilter='', term='',toastToken;
+let view='home', round=null, rawCode=false, listGroup='', term='',toastToken;
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const sym={
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
   logo:'M8 6 2.5 12 8 18M16 6l5.5 6-5.5 6M14 3l-4 18',
   db:'M3 5c0-4 18-4 18 0s-18 4-18 0m0 0v14c0 2 6 3 10 2M21 5v7M3 12c0 2 8 3 13 2m-1 5 2 2 5-5',
   shuffle:'M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4M14 8c1-1 2-2 5-2h2m-3-3 3 3-3 3',
@@ -897,19 +965,22 @@ function ask(title,body,label,cb,risk=false){
 function header(){
  const count=wrongs().length;
  const active=state.live?.mode==='exam'&&!state.live.end;
- el('top').innerHTML=`<div class="navWrap ${view==='test'?'wide':''}"><div class="brand"><span class="logo">${icon('logo')}</span>Java 自习室</div>
- ${active?'<span class="sub">限时模考 · 交卷后可查看解析</span>':`<nav aria-label="主要导航">${[['home','组卷练习'],['bank','题库'],['wrong','错题本'],['history','练习记录']].map(([k,v])=>btn('nav:'+k,(k==='bank'?bankMark:v)+(k==='wrong'&&count?`<span class="badge">${count}</span>`:''),view===k?'on':'')).join('')}</nav>`}
+ const tab=view==='study'||(view==='test'&&inBook(round))?'bank':view;
+ el('top').innerHTML=`<div class="navWrap ${view==='test'||view==='study'?'wide':''}"><div class="brand"><span class="logo">${icon('logo')}</span>Java 自习室</div>
+ ${active?'<span class="sub">限时模考 · 交卷后可查看解析</span>':`<nav aria-label="主要导航">${[['home','组卷练习'],['bank','题库'],['wrong','错题本'],['history','练习记录']].map(([k,v])=>btn('nav:'+k,(k==='bank'?bankMark:v)+(k==='wrong'&&count?`<span class="badge">${count}</span>`:''),tab===k?'on':'')).join('')}</nav>`}
  <div class="store ${storageOK?'':'alert'}">${icon('db')}<span id="persist" title="${storageOK?'记录保存在当前浏览器和文件路径下':'进度仅在本次打开期间保留'}">${storageOK?'本地保存':'仅本次有效'}</span></div></div>`;
 }
 function base(v){
- view=v;header();app.className=v==='test'?'inTest':'';
- document.title=({home:'组卷练习',bank:'全部题目',wrong:'错题本',history:'练习记录',test:'代码填空',summary:'本次成绩'})[v]+' · Java 自习室';
+ view=v;header();app.className=v==='test'||v==='study'?'inTest':'';
+ document.title=({home:'组卷练习',study:'正常复习',wrong:'错题本',history:'练习记录',test:'代码填空',summary:'本次成绩'})[v]+' · Java 自习室';
+ if(v==='study'&&state.reading.write)document.title='补写代码段 · Java 自习室';
 }
 function jump(v){
  if(state.live?.mode==='exam'){openRound(state.live);return;}
  if(v==='home')home();
  else if(v==='history')historyView();
- else {listGroup='';listFilter='';term='';catalog(v);}
+ else if(v==='bank')openBank();
+ else {listGroup='';term='';wrongCatalog();}
  window.scrollTo(0,0);
 }
 const art=`<svg viewBox="0 0 160 135" aria-hidden="true" class="art">
@@ -928,6 +999,10 @@ const art=`<svg viewBox="0 0 160 135" aria-hidden="true" class="art">
 <circle fill="#66c8a2" cx="120" cy="17" r="3"/><circle fill="#66c8a2" cx="38" cy="112" r="3"/></svg>`;
 function resume(){
  const r=state.live;
+ if(state.reading&&(!r||r.mode==='single')){
+   const q=question(state.reading.id),write=state.reading.write;
+   return `<div class="banner spread"><div><strong>${write?'补写代码段':'正常复习'} · ${tags(q)}</strong><small>${esc(q.t)}</small></div>${btn('nav:bank',write?'继续补写':'继续复习','primary')}</div>`;
+ }
  if(!r)return '';
  if(r.mode==='single'){
    const t=r.items[0],q=question(t.id);
@@ -965,29 +1040,25 @@ function home(){
  ${quick.map(q=>btn('one:'+q.id,`<span><small>${tags(q)}</small><strong>${esc(q.t)}</strong></span>${icon('edit')}`,'miniItem')).join('')}</div>
  </aside></div>`;
 }
-function catalog(v){
- base(v);
- const isW=v==='wrong';
- app.innerHTML=`${resume()}<div class="spread section-h"><div><h1>${isW?'错题本':'全部题目'}</h1><p class="title-note">${isW?'重练时优先抽取填错的空。把这道题积累的错空都答对后，会自动移出。':'共 104 道原题，120 份解法。可按题号、标题或知识点查找。'}</p></div>${isW&&wrongs().length?btn('wrongRound','组卷重练','primary'):''}</div>
+function wrongCatalog(){
+ base('wrong');
+ app.innerHTML=`${resume()}<div class="spread section-h"><div><h1>错题本</h1><p class="title-note">重练时优先抽取填错的空。把这道题积累的错空都答对后，会自动移出。</p></div>${wrongs().length?btn('wrongRound','组卷重练','primary'):''}</div>
  <div class="filters"><input type="search" id="search" placeholder="搜索题目，如 最小栈、数组、作业7" aria-label="搜索题目" value="${esc(term)}"><select id="groupList" aria-label="题目来源"><option value="">全部来源</option>${groups.map(g=>`<option ${g===listGroup?'selected':''}>${g}</option>`).join('')}</select>
- ${isW?'':`<select id="filter" aria-label="答题状态"><option value="">全部状态</option><option value="new">未练习</option><option value="ok">已答对</option><option value="wrong">待纠错</option></select>`}<span class="sub" id="listCount"></span></div><div class="pane listPane" id="listContent"></div>`;
- if(el('filter'))el('filter').value=listFilter;
+ <span class="sub" id="listCount"></span></div><div class="pane listPane" id="listContent"></div>`;
  renderList();
 }
+function matchesQuestion(q,query){
+ const key=query.replace(/\s/g,'').toLowerCase();
+ return !key||[tags(q),q.g+'第'+q.n+'题',q.t,topics[groups.indexOf(q.g)],q.h,q.g+'-'+q.n].join(' ').replace(/\s/g,'').toLowerCase().includes(key);
+}
 function renderList(){
- const isW=view==='wrong';
- const list=(isW?wrongs():bank).filter(q=>{
-   const s=record(q.id),status=!s.attempts?'new':s.wrong?'wrong':'ok';
-   return (!listGroup||listGroup===q.g)&&(isW||!listFilter||status===listFilter)&&[tags(q),q.g+'第'+q.n+'题',q.t,topics[groups.indexOf(q.g)],q.h,q.g+'-'+q.n].join(' ').replace(/\s/g,'').toLowerCase().includes(term.replace(/\s/g,'').toLowerCase());
- });
- if(isW)list.sort((a,b)=>record(b.id).bad-record(a.id).bad);
+ const list=wrongs().filter(q=>(!listGroup||listGroup===q.g)&&matchesQuestion(q,term));
+ list.sort((a,b)=>record(b.id).bad-record(a.id).bad);
  el('listCount').textContent=list.length+' 题';
  el('listContent').innerHTML=list.map(q=>{
-  const s=record(q.id);
-  const title=`<strong>${esc(q.t)}</strong>`,badges=isW?'':studyBadges(q);
-  const heading=badges?`<div class="studyTitle">${title}${badges}</div>`:title;
-  return `<div class="listRow"><div class="name">${heading}<div class="sub">${tags(q)}${q.v.length>1?' · '+q.v.length+' 种解法':''}${s.attempts?' · 练过 '+s.attempts+' 次':''}</div></div><span class="tag ${s.wrong?'bad':s.attempts?'ok':''}">${statusOf(q.id)==='draft'?'待批改':s.wrong?s.miss.length+' 个错空':s.attempts?'已答对':'未练习'}</span>${btn('one:'+q.id,statusOf(q.id)==='draft'?'继续':s.attempts?'重练':'练习')}</div>`;
- }).join('')||empty(isW&&!wrongs().length?'暂无错题':'没有匹配的题目',isW&&!wrongs().length?'批改后，答错的题会自动记在这里。':'试试换一个关键词或来源。');
+  const s=record(q.id),draft=statusOf(q.id)==='draft';
+  return `<div class="listRow"><div class="name"><strong>${esc(q.t)}</strong><div class="sub">${tags(q)}${q.v.length>1?' · '+q.v.length+' 种解法':''} · 练过 ${s.attempts} 次</div></div><span class="tag bad">${draft?'待批改':s.miss.length+' 个错空'}</span>${btn('one:'+q.id,draft?'继续':'重练')}</div>`;
+ }).join('')||empty(!wrongs().length?'暂无错题':'没有匹配的题目',!wrongs().length?'批改后，答错的题会自动记在这里。':'试试换一个关键词或来源。');
 }
 function empty(title,body){return `<div class="empty">${icon('book')}<strong>${title}</strong><span class="sub">${body}</span>${btn('nav:home','去练习','primary')}</div>`}
 function roundTitle(r){return r.mode==='single'?esc(question(r.items[0].id).t):modes[r.mode]+' · '+r.items.length+' 题'}
@@ -1011,6 +1082,14 @@ let smallMapOpen=false;
 const mapOpen=()=>narrowMap.matches?smallMapOpen:state.mapOpen!==false;
 const inBook=r=>r?.mode==='single'&&(!r.end||state.live===r);
 const bookTask=id=>state.live?.mode==='single'&&state.live.items[0].id===id?state.live.items[0]:state.book[id]?.items[0];
+function openBank(){
+ const live=state.live;
+ // Opening the bank must never discard or grade an unfinished paper.
+ const id=state.reading?.id||state.bankAt||(live?.mode==='single'&&live.items[0].id)||1;
+ if(state.reading||live&&live.mode!=='single')openStudy(id,state.reading?.vi);
+ else openQuestion(id);
+ setMap(true);
+}
 function leaveQuestion(){
  const r=state.live;
  if(r?.mode!=='single')return;
@@ -1032,7 +1111,7 @@ function openQuestion(id,retry=false){
    finish(old);
  }
  if(old?.mode==='single'&&old.items[0].id===id&&(!retry||!old.items[0].checked)){
-   openRound(old);return;
+   practiceQuestion(old);return;
  }
  leaveQuestion();
  const saved=state.book[id];
@@ -1045,10 +1124,23 @@ function openQuestion(id,retry=false){
  }
  if(!r)r=create({mode:'single',scope:[q.g],limit:0,targeted:retry!=='change'&&record(id).wrong},id);
  delete state.book[id];
- state.live=r;openRound(r);
+ state.live=r;practiceQuestion(r);
+}
+function practiceQuestion(r){
+ const t=r.items[0],reading=state.reading;
+ // Match a selected solution only when there is no previous work to restore.
+ if(reading?.id===t.id&&reading.vi!==t.vi&&!t.checked&&t.ans.every(a=>!a)){
+    const fresh=selectTask(question(t.id),'single',null,reading.vi);
+    r.items[0]={...fresh,flag:t.flag};
+ }
+ openRound(r);
 }
 function stepQuestion(id){
- if(inBook(round)&&id>=1&&id<=bank.length)openQuestion(id);
+ if(!question(id))return;
+ if(view==='study'){
+   smallMapOpen=false;
+   openStudy(id);
+ }else if(inBook(round))openQuestion(id);
 }
 function statusOf(id){
  const t=bookTask(id),s=record(id);
@@ -1085,7 +1177,7 @@ function studyBadges(q,v){
   .map(mark=>`<span class="studyBadge ${mark[0]}" title="复习建议">${studyIcons(mark)}<span>${v?studyLabels[mark[0]]:studyText(mark)}</span></span>`).join('');
 }
 function mapContents(){
- const counts={new:0,draft:0,pass:0,miss:0},now=current().id;
+ const counts={new:0,draft:0,pass:0,miss:0},now=view==='study'?state.reading.id:current().id;
  const sections=groups.map((g,j)=>{
   const qs=bank.filter(q=>q.g===g);
   let done=0;
@@ -1104,7 +1196,23 @@ function mapContents(){
  }).join('');
  const legend=Object.keys(labels).map(k=>`<span><i class="${k}" aria-hidden="true">${symbolOf[k]}</i>${labels[k]}<b>${counts[k]}</b></span>`).join('');
  const key=Object.entries(studyLabels).map(([level,label])=>`<span>${skull(level)}${label}</span>`).join('');
- return `<div class="qlegend">${legend}</div><div class="qscroll" id="qscroll">${sections}</div><div class="studyKey" title="复习建议，不影响抽题和判分">${key}</div>`;
+ return `<div class="qlegend">${legend}</div><div class="mapSearch">${icon('search')}<input type="search" id="mapSearch" placeholder="搜索题号、题名或知识点" aria-label="搜索题库" autocomplete="off"></div><div class="qscroll" id="qscroll">${sections}<p class="small noMatches" hidden>没有匹配的题目</p></div><div class="studyKey" title="复习建议，不影响抽题和判分">${key}</div>`;
+}
+function filterMap(query){
+ const text=query.trim(),box=el('qscroll');
+ box.classList.toggle('searching',!!text);
+ for(const cell of box.querySelectorAll('.qcell')){
+   const q=question(Number(cell.dataset.do.split(':')[1]));
+   cell.hidden=!!text&&(/^\d+$/.test(text)?q.id!==Number(text):!matchesQuestion(q,text)&&!labels[statusOf(q.id)].includes(text));
+   if(text&&!cell.hidden)cell.dataset.name=q.t;
+ }
+ for(const group of box.querySelectorAll('.qgroup'))group.hidden=!group.querySelector('.qcell:not([hidden])');
+ box.querySelector('.noMatches').hidden=!!box.querySelector('.qgroup:not([hidden])');
+ box.scrollTop=0;
+ if(!text)showPlace();
+}
+function mapPanel(){
+ return `<aside class="pane qmap" aria-label="题库总览" id="qmap" ${mapOpen()?'':'hidden'}>${mapContents()}</aside>`;
 }
 function mapControl(){
  const open=mapOpen();
@@ -1135,14 +1243,105 @@ function setMap(open){
 }
 function refreshMap(){
  if(!el('qmap'))return;
- const top=el('qscroll').scrollTop;
+ const top=el('qscroll').scrollTop,query=el('mapSearch').value;
  el('qmap').innerHTML=mapContents();
+ if(query){el('mapSearch').value=query;filterMap(query);}
  el('qscroll').scrollTop=top;
 }
 narrowMap.addEventListener('change',()=>{smallMapOpen=false;if(el('qmap'))setMap(mapOpen())});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!dialog.open&&el('qmap')&&mapOpen())setMap(false);
+ if(e.key==='Escape'&&!dialog.open&&el('qmap')&&mapOpen()&&e.target.tagName!=='SELECT'&&!(e.target.id==='mapSearch'&&e.target.value))setMap(false);
 });
+
+// Parse the comment-free code, then map boundaries back to the teacher's
+// annotated source. Braces inside literal strings or characters don't nest.
+function methodBodies(v){
+ const bodies=[];
+ for(let i=0;i<v.lines.length;i++){
+   const head=v.lines[i].match(/^\s*public\s+(?:static\s+)?(?:[\w<>\[\]]+\s+)?(\w+)\s*\([^)]*\)\s*\{\s*$/);
+   if(!head)continue;
+   const start=i;
+   let depth=1;
+   while(depth&&i+1<v.lines.length){
+     const code=v.lines[++i].replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g,'');
+     for(const ch of code)depth+=ch==='{'?1:ch==='}'?-1:0;
+   }
+   if(depth===0)bodies.push({name:head[1],start:v.sourceRows[start],end:v.sourceRows[i],lines:i-start-1});
+ }
+ return bodies;
+}
+function methodEditors(rows,bodies){
+ let result='',from=0;
+ bodies.forEach(({name,start,end,lines},i)=>{
+   const label=`第 ${i+1} 段 · ${name}`;
+   const size=Math.min(7,Math.max(3,lines));
+   const toggle=bodies.length>1?btn('compareOne:'+i,'对照本段','plain flat',`aria-controls="methodRef${i}" aria-expanded="false"`):'';
+   result+=rows.slice(from,start+1).join('');
+   result+=`<div class="methodBlock">
+     <div class="methodDraft"><div class="spread"><label for="methodText${i}">${label}</label>${toggle}</div>
+     <textarea id="methodText${i}" data-method="${i}" data-rows="${size}" rows="${size}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" placeholder="补写方法体，无需输入外层大括号"></textarea></div>
+     <div class="methodRef" id="methodRef${i}" hidden><strong>老师写法</strong>${rows.slice(start+1,end).join('')}</div>
+   </div>`;
+   from=end;
+ });
+ return result+rows.slice(from).join('');
+}
+const methodKey=field=>[state.reading.id,state.reading.vi,field.dataset.method].join('/');
+function sizeMethod(field){
+ field.rows=Math.min(16,Math.max(Number(field.dataset.rows),field.value.split('\n').length+1));
+}
+function countMethods(){
+ const fields=app.querySelectorAll('[data-method]');
+ el('methodCount').textContent=`已写 ${[...fields].filter(f=>f.value.trim()).length} / ${fields.length} 段`;
+}
+function restoreMethods(){
+ for(const field of app.querySelectorAll('[data-method]')){
+   field.value=state.methodDrafts?.[methodKey(field)]??'';
+   sizeMethod(field);
+ }
+ countMethods();
+}
+function saveMethod(field){
+ const key=methodKey(field);
+ state.methodDrafts??={};
+ if(field.value)state.methodDrafts[key]=field.value;
+ else delete state.methodDrafts[key];
+ sizeMethod(field);countMethods();save();
+}
+function editMethod(e){
+ if(e.isComposing||e.keyCode===229||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(e.key!=='Tab'&&e.key!=='Enter')return;
+ const field=e.target,start=field.selectionStart,end=field.selectionEnd;
+ const before=field.value.slice(0,start).split('\n').at(-1);
+ const indent=before.match(/^[ \t]*/)[0]+(before.trimEnd().endsWith('{')?'    ':'');
+ // Keep ordinary Enter native whenever no indentation is needed.
+ if(e.key==='Enter'&&!indent)return;
+ e.preventDefault();
+ field.setRangeText(e.key==='Tab'?'    ':'\n'+indent,start,end,'end');
+ saveMethod(field);
+}
+function toggleMethodAnswers(index){
+ const all=app.querySelector('[data-do="compareAll"]');
+ const refs=[...app.querySelectorAll('.methodRef')];
+ const reveal=index===undefined?refs.some(r=>r.hidden):refs[index].hidden;
+ const pane=el('codepane'),top=pane.getBoundingClientRect().top;
+ const anchor=[...pane.querySelectorAll('.methodDraft')].find(node=>node.getBoundingClientRect().bottom>top);
+ const y=anchor?.getBoundingClientRect().top;
+ refs.forEach((ref,i)=>{
+   if(index!==undefined&&index!==i)return;
+   ref.hidden=!reveal;
+   const button=app.querySelector('[data-do="compareOne:'+i+'"]');
+   if(button){
+     button.textContent=reveal?'收起本段':'对照本段';
+     button.setAttribute('aria-expanded',String(reveal));
+   }
+ });
+ const shown=refs.every(r=>!r.hidden);
+ all.textContent=shown?'收起题解':'查看题解对照';
+ all.setAttribute('aria-expanded',String(shown));
+ app.querySelector('.studyIdea').hidden=!shown;
+ if(anchor&&pane.scrollHeight>pane.clientHeight)pane.scrollTop+=anchor.getBoundingClientRect().top-y;
+}
 
 // Only overflowing examples need a scroll hint and a keyboard stop. Widths
 // change when the question map or a collapsed review is opened.
@@ -1157,7 +1356,7 @@ function sampleCard(e){
  const label=esc(e.k);
  return `<div class="example"><div class="sampleTitle small">${label}<span>${count} 行</span></div><pre aria-label="${label}，共 ${count} 行"><span>${esc(text)}</span></pre></div>`;
 }
-function statement(q){
+function statement(q,expanded=false){
  let body='',demo=[],aside=[],ex=null;
  for(const line of q.p){
    const m=line.match(/^(描述|输入|输出|提示|作业要求|进阶|解释|样例输入\d*|样例输出\d*|示例\d*)：(.*)$/s);
@@ -1175,7 +1374,7 @@ function statement(q){
    else body+=`<p>${esc(line)}</p>`;
  }
  for(const group of demo)body+=`<div class="examples">${group.map(sampleCard).join('')}</div>`;
- if(aside.length)body+=`<details><summary>题目补充信息</summary>${aside.map(a=>`<p>${esc(a)}</p>`).join('')}</details>`;
+ if(aside.length)body+=`<details${expanded?' open':''}><summary>题目补充信息</summary>${aside.map(a=>`<p>${esc(a)}</p>`).join('')}</details>`;
  return `<div class="stem">${body}</div>`;
 }
 function color(s){
@@ -1205,12 +1404,12 @@ function blankMarkup(t,a,i,k){
  const mine=t.ans[i].trim()?esc(t.ans[i]):'未填';
  return `<span class="slot incorrect" role="group" aria-label="${heading}，你的答案 ${mine}，老师写法 ${esc(a.a)}"><span class="wrongPart" title="你的答案">${number}<span class="submitted">${mine}</span></span><span class="correction"><span class="correctArrow" aria-hidden="true">→</span>${solution}</span></span>`;
 }
-function codeRows(t,entries){
+function codeRows(t,entries,bodies=null){
  const v=variant(t), lines=v.raw.split('\n');
  // The bank already maps each Java line to its exact row in the annotated solution.
  const codeAt=new Map(v.sourceRows.map((row,i)=>[row,v.lines[i]]));
  let inDoc=false;
- return lines.map((line,k)=>{
+ const rows=lines.map((line,k)=>{
    const code=codeAt.get(k),standalone=code===undefined;
    const doc=standalone&&(inDoc||/^\s*\/\*\*/.test(line));
    inDoc=doc&&!line.includes('*/');
@@ -1230,7 +1429,8 @@ function codeRows(t,entries){
      if(tail)txt+=`<span class="comm extraComment">${esc(tail)}</span>`;
    }
    return `<div class="codeRow ${optional?'extraComment':''} ${ids.length?'tofill':''} ${ids.some(i=>t.checked&&!correct(t,i))?'fail':''}"><span class="lnum">${k+1}</span><div class="source">${txt||' '}</div></div>`;
- }).join('');
+ });
+ return bodies?methodEditors(rows,bodies):rows.join('');
 }
 function codePanel(t){
  const v=variant(t);
@@ -1312,7 +1512,62 @@ function palette(){
  }).join('');
 }
 function openRound(r,index=r.index){
- round=r;round.index=index;rawCode=false;test();save();
+ delete state.reading;
+ round=r;round.index=index;rawCode=false;
+ if(inBook(r))state.bankAt=current().id;
+ test();save();
+}
+function boardHeader(t,reading=false){
+ const paper=state.live&&state.live.mode!=='single';
+ const tools=reading?(paper?btn('resume','返回组卷作答'):btn('nav:home','返回组卷','plain')):
+   btn('nav:home','保存退出','plain')+btn('finish',t.checked?'本题成绩':'结束练习');
+ return `<div class="boardHeader">
+  ${mapControl()}<div class="bankModes" role="group" aria-label="题库模式">
+   ${btn('bankMode:fill',icon('edit')+'填空练习','',`aria-pressed="${!reading}"`)}
+   ${btn('bankMode:study',icon('book')+'正常复习','',`aria-pressed="${reading&&!t.write}"`)}
+   ${btn('bankMode:write',icon('logo')+'补写代码段','',`aria-pressed="${!!t.write}"`)}
+  </div><span class="sub bankCount">第 ${t.id} / ${bank.length} 题</span>
+  <div class="row">${tools}</div>
+ </div>`;
+}
+function positionBoard(mapTop){
+ sampleWidths.disconnect();
+ app.querySelectorAll('.example pre').forEach(pre=>sampleWidths.observe(pre));
+ window.scrollTo(0,0);
+ if(el('qscroll')){el('qscroll').scrollTop=mapTop;showPlace();}
+}
+// Neither reading nor writing method bodies touches the graded attempt.
+function openStudy(id,vi,write=!!state.reading?.write){
+ const q=question(id);
+ if(!q||state.live?.mode==='exam')return;
+ const mapTop=el('qscroll')?.scrollTop||0;
+ const preferred=vi??state.studyMethods?.[id]??bookTask(id)?.vi??record(id).vi;
+ const t={id,vi:q.v[preferred]?preferred:0,write},v=variant(t);
+ if(q.v.length>1)(state.studyMethods??={})[id]=t.vi;
+ state.reading=t;state.bankAt=id;
+ base('study');
+ const bodies=write?methodBodies(v):null;
+ const title=write?'补写代码段':'完整题解';
+ const action=write?btn('compareAll','查看题解对照','flat active','aria-expanded="false" aria-controls="codepane"'):btn('copySource',icon('copy')+'复制代码','flat plain');
+ const methods=q.v.length>1?`<select id="studyMethod" aria-label="切换解法">${q.v.map((item,i)=>`<option value="${i}" ${t.vi===i?'selected':''}>解法 ${i+1} · ${esc(item.method)}</option>`).join('')}</select>`:'';
+ app.innerHTML=`${boardHeader(t,true)}<div class="testgrid deskGrid reading${write?' writing':''}">
+ ${mapPanel()}
+ <section class="task pane">
+  <div class="spread"><span class="tag">${tags(q)}</span>${bookTask(id)?.flag?`<span class="studyFlag">${icon('flag')} 已标记</span>`:''}</div>
+  <div class="studyTitle"><h1>${esc(q.t)}</h1>${studyBadges(q,v)}</div>
+  ${statement(q,true)}
+  <div class="studyIdea" ${write?'hidden':''}><h3>解题思路</h3><p class="explain">${esc(q.h)}</p></div>
+ </section>
+ <section class="pane editor" aria-label="${title}">
+  <div class="spread codebar"><h3 class="file">${icon('logo')} ${title}</h3>
+   ${methods}${action}</div>
+  <div class="codepane" id="codepane" tabindex="0">${codeRows(t,[],bodies)}</div>
+  <div class="codeFoot spread">${btn('pick:'+(id-1),'上一题','',disabled(id===1))}
+   ${write?'<span class="small" id="methodCount"></span>':''}
+   ${btn('pick:'+(id+1),'下一题','primary',disabled(id===bank.length))}</div>
+ </section></div>`;
+ if(write)restoreMethods();
+ positionBoard(mapTop);save();
 }
 function test(){
  const mapTop=el('qscroll')?.scrollTop||0;
@@ -1339,16 +1594,13 @@ function test(){
    if(!t.checked)right+=btn('check','批改本题','primary');
    if(t.checked&&last)right+=allChecked?btn('finish','查看成绩','primary'):btn('unchecked','下一道未批改','primary');
  }
- const heading=desk?`<div class="boardHeader">
-  ${mapControl()}<h2>题库练习<span class="sub">第 ${t.id} / ${bank.length} 题</span></h2>
-  <div class="row">${btn('nav:home','保存退出','plain')}${btn('finish',t.checked?'本题成绩':'结束练习')}</div>
- </div>`:`<div class="sessionhead">
+ const heading=desk?boardHeader(t):`<div class="sessionhead">
   <h2>${modes[r.mode]}<span class="sub" id="done-count">${finished?total(r)+' 分':doneCount+' / '+r.items.length+' 已答'}</span></h2>
   <div id="palette" class="palette">${palette()}</div>
   <div class="row">${finished?btn('result','本卷成绩'):exam?`<span class="timer" id="clock">${fmtTime(r.deadline-Date.now())}</span>${btn('finish','交卷')}`:btn('nav:home','保存退出','plain')+btn('finish',r.items.length===1?'结束练习':'交卷')}</div>
  </div>`;
  app.innerHTML=`${heading}<div class="testgrid${desk?' deskGrid':''}">
- ${desk?`<aside class="pane qmap" aria-label="题库总览" id="qmap" ${mapOpen()?'':'hidden'}>${mapContents()}</aside>`:''}
+ ${desk?mapPanel():''}
  <section class="task pane"><div class="spread"><span class="tag">${tags(q)}</span>${finished?'':btn('flag',icon('flag')+(t.flag?'已标记':'标记'),'flag plain'+(t.flag?' set':''),`aria-pressed="${!!t.flag}"`)}</div>
  <div class="studyTitle"><h1>${esc(q.t)}</h1>${r.mode==='single'?studyBadges(q,v):''}</div>
  ${v.method?`<p class="sub" style="margin-bottom:10px">原解 ${t.vi+1} · ${v.method}</p>`:''}
@@ -1356,10 +1608,7 @@ function test(){
  </section>
  <section class="pane editor">${codePanel(t)}
  <div class="codeFoot spread">${controls}<div class="row">${right}</div></div></section></div>`;
- sampleWidths.disconnect();
- app.querySelectorAll('.example pre').forEach(pre=>sampleWidths.observe(pre));
- window.scrollTo(0,0);
- if(desk){el('qscroll').scrollTop=mapTop;showPlace();}
+ positionBoard(mapTop);
  if(!rawCode){
     const panel=el('codepane');
     const target=panel.querySelector('.fail')||panel.querySelector('.tofill');
@@ -1444,11 +1693,14 @@ function changeMark(i){
 function copyTask(){
  const t=current(),q=question(t.id);
  const s=tags(q)+' '+q.t+'\n'+q.p.join('\n')+'\n'+variant(t).raw+'\n'+slots(t).map((a,i)=>'第'+(i+1)+'空（第'+(variant(t).sourceRows[a.l]+1)+'行）我写了 '+(t.ans[i]||'未填')+'，参考答案 '+a.a).join('\n');
+ copyText(s,'已复制题目、代码和你的答案');
+}
+function copyText(s,message){
  const fallback=()=>{
    const box=document.createElement('textarea');box.value=s;document.body.append(box);box.select();
-   try{info(document.execCommand('copy')?'已复制题目、代码和你的答案':'复制失败，请手动选择文字');}catch{info('请手动选择文字复制');}box.remove();
+   try{info(document.execCommand('copy')?message:'复制失败，请手动选择文字');}catch{info('请手动选择文字复制');}box.remove();
  };
- if(navigator.clipboard?.writeText)navigator.clipboard.writeText(s).then(()=>info('已复制题目、代码和你的答案')).catch(fallback);else fallback();
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(s).then(()=>info(message)).catch(fallback);else fallback();
 }
 
 function showBlank(){
@@ -1459,6 +1711,8 @@ function showBlank(){
 }
 document.addEventListener('input',e=>{
  const z=e.target;
+ if(z.matches('textarea[data-method]')){saveMethod(z);return}
+ if(z.id==='mapSearch'){filterMap(z.value);return}
  if(z.id==='search'){term=z.value;renderList();return}
  if(z.id==='minutes'){
    const n=z.valueAsNumber;if(Number.isInteger(n)&&n>=1&&n<=180){state.prefs.limit=n;save();}
@@ -1481,9 +1735,15 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='groupList'){listGroup=e.target.value;renderList();}
- if(e.target.id==='filter'){listFilter=e.target.value;renderList();}
+ if(e.target.id==='studyMethod'&&view==='study'){
+   const top=app.querySelector('.task').scrollTop,y=window.scrollY;
+   openStudy(state.reading.id,Number(e.target.value));
+   app.querySelector('.task').scrollTop=top;
+   el('studyMethod').focus({preventScroll:true});window.scrollTo(0,y);
+ }
 });
 document.addEventListener('keydown',e=>{
+ if(e.target.matches?.('textarea[data-method]')){editMethod(e);return}
  if(e.isComposing||e.keyCode===229||dialog.open||view!=='test'||e.target.dataset.blank===undefined)return;
  if(e.key==='ArrowUp'||e.key==='ArrowDown'){
    if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
@@ -1524,6 +1784,16 @@ document.addEventListener('click',e=>{
   }
   case 'wrongRound':begin({scope:listGroup?[listGroup]:groups,mode:'wrong',limit:p.limit});break;
   case 'one':openQuestion(n,'catalog');break;
+  case 'bankMode':{
+    if(b.getAttribute('aria-pressed')==='true')break;
+    const t=view==='study'?state.reading:current();
+    if(x==='fill')openQuestion(t.id);
+    else {openStudy(t.id,t.vi,x==='write');setMap(true);}
+    break;
+  }
+  case 'compareAll':toggleMethodAnswers();break;
+  case 'compareOne':toggleMethodAnswers(n);break;
+  case 'copySource':copyText(variant(state.reading).raw,'已复制完整题解代码');break;
   case 'toggleMap':setMap(!mapOpen());break;
   case 'pick':stepQuestion(n);break;
   case 'resume':if(state.live)openRound(state.live);break;
@@ -1557,7 +1827,8 @@ setInterval(clockTick,500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)clockTick();});
 const recovered=recoverEquivalentAnswers();
 if(!clockTick()){
- if(state.live)openRound(state.live);else home();
+ if(state.reading&&question(state.reading.id)&&state.live?.mode!=='exam')openStudy(state.reading.id,state.reading.vi);
+ else if(state.live)openRound(state.live);else home();
  if(recovered)info('已识别 '+recovered+' 个先前判错的等价答案，成绩和错题本已更新');
 }
 </script>
